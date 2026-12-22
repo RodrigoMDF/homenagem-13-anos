@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>14 Anos de Nós — Surpresa para Katiany</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-deep: #be185d;
+      --pink-main: #ec4899;
+      --pink-soft: #f472b6;
+      --pink-pastel: #fbcfe8;
+      --pink-bg-start: #fff1f5;
+      --pink-bg-end: #fce7f3;
+      --gold: #d97706;
+      --gold-soft: #fcd34d;
+      --text-dark: #4a0d29;
+      --text-muted: #833457;
+      --white: #ffffff;
+      --shadow: 0 18px 40px -12px rgba(190, 24, 93, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--pink-bg-start) 0%, var(--pink-bg-end) 55%, #f9a8d4 100%);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      position: relative;
+    }
+
+    /* Background floating hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(236, 72, 153, 0.18);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Floating music pill */
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(190, 24, 93, 0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+    }
+
+    .music-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(190, 24, 93, 0.22);
+    }
+
+    .music-pill .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .music-pill .eq span {
+      width: 3px;
+      background: var(--pink-main);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .music-pill.playing .eq span:nth-child(1) { animation: bar 0.7s infinite ease-in-out; }
+    .music-pill.playing .eq span:nth-child(2) { animation: bar 0.55s 0.15s infinite ease-in-out; }
+    .music-pill.playing .eq span:nth-child(3) { animation: bar 0.8s 0.3s infinite ease-in-out; }
+
+    @keyframes bar {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    /* Main card container */
+    .app-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink-pastel);
+      color: var(--pink-deep);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--pink-deep);
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .heart-hero {
+      font-size: 3.4rem;
+      display: inline-block;
+      margin-bottom: 14px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.16); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -6px rgba(190, 24, 93, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -6px rgba(190, 24, 93, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 20px;
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 16px;
+      background: var(--white);
+      color: var(--pink-deep);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fdf2f8;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink-soft), var(--pink-deep));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Quiz options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #fbcfe8;
+      background: #fff9fb;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--pink-main);
+      background: #fce7f3;
+    }
+
+    .option-btn.correct {
+      background: #fdf2f8;
+      border-color: var(--pink-deep);
+      color: var(--pink-deep);
+    }
+
+    .option-btn.wrong {
+      background: #fff1f2;
+      border-color: #fda4af;
+      opacity: 0.7;
+    }
+
+    .feedback-msg {
+      min-height: 24px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+    }
+
+    /* Heart collection game */
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fff5f8 0%, #fce7f3 100%);
+      border: 2px dashed #f472b6;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .collect-heart {
+      position: absolute;
+      font-size: 2.3rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+      animation: bob 2.2s infinite ease-in-out;
+      filter: drop-shadow(0 6px 10px rgba(190, 24, 93, 0.25));
+    }
+
+    .collect-heart:hover {
+      transform: scale(1.22);
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .reason-box {
+      min-height: 58px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+    }
+
+    /* Final screen */
+    .counter-box {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+      border: 1px solid #f9a8d4;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+
+    .counter-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .counter-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .letter-box {
+      text-align: left;
+      background: #fff9fb;
+      border: 1px solid #fbcfe8;
+      border-left: 4px solid var(--pink-main);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.93rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .letter-box .signature {
+      margin-top: 12px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--pink-deep);
+      text-align: right;
+      font-size: 1.05rem;
+    }
+
+    /* Modal voucher */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 13, 41, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .voucher-card {
+      background: linear-gradient(145deg, #fff1f5 0%, #ffffff 100%);
+      border: 2px dashed var(--pink-main);
+      border-radius: 24px;
+      padding: 28px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(74, 13, 41, 0.35);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .voucher-code {
+      display: inline-block;
+      margin: 14px 0;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: var(--pink-pastel);
+      color: var(--pink-deep);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background floating hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Audio element (coloque musica.mp3 na mesma pasta) -->
+  <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
+  <!-- Floating music button -->
+  <button class="music-pill" id="musicPill" type="button" aria-label="Tocar ou pausar música">
+    <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="musicLabel">A Thousand Years</span>
+  </button>
+
+  <main class="app-card">
+
+    <!-- Screen 1: Welcome -->
+    <section class="screen active" id="screen-welcome">
+      <div class="heart-hero">💖</div>
+      <span class="badge">Dezembro 2012 — Dezembro 2026</span>
+      <h1>14 Anos de Nós</h1>
+      <p class="subtitle">
+        Meu amor, <strong>Katiany</strong>, preparei uma pequena jornada interativa para celebrar mais um ano do nosso casamento. Aperte o botão abaixo para começar a surpresa (com a nossa música).
+      </p>
+      <button class="btn-primary" id="btnStart">Começar nossa surpresa ✨</button>
+    </section>
+
+    <!-- Screen 2: Quiz -->
+    <section class="screen" id="screen-quiz">
+      <div class="progress-wrap">
+        <div class="progress-bar" id="quizProgress" style="width: 33%;"></div>
+      </div>
+      <span class="badge" id="quizStepBadge">Fase 1 • Pergunta 1 de 3</span>
+      <h2 id="quizQuestion">Carregando...</h2>
+      <div class="options-list" id="quizOptions"></div>
+      <div class="feedback-msg" id="quizFeedback"></div>
+    </section>
+
+    <!-- Screen 3: Heart Game -->
+    <section class="screen" id="screen-hearts">
+      <div class="progress-wrap">
+        <div class="progress-bar" id="heartsProgress" style="width: 0%;"></div>
+      </div>
+      <span class="badge">Fase 2 • Colete os 5 Corações</span>
+      <h2>Toque nos corações</h2>
+      <p class="subtitle" style="margin-bottom: 10px;">
+        Cada coração guarda um motivo pelo qual eu sou apaixonado por você.
+      </p>
+      <div class="game-arena" id="gameArena"></div>
+      <div class="reason-box" id="reasonBox">
+        Toque no primeiro coração rosa para revelar...
+      </div>
+    </section>
+
+    <!-- Screen 4: Final Surprise -->
+    <section class="screen" id="screen-final">
+      <div class="heart-hero">💍</div>
+      <span class="badge">Feliz 14 Anos de Casamento!</span>
+      <h2>Eu te amo, Katiany</h2>
+
+      <div class="counter-box">
+        <div class="counter-number">5.114+</div>
+        <div class="counter-label">Dias caminhando juntos desde 2012</div>
+      </div>
+
+      <div class="letter-box">
+        Meu amor, lá em dezembro de 2012 eu disse o "sim" mais certo da minha vida. De lá para cá, construímos uma história linda, enfrentamos desafios, crescemos juntos e realizamos sonhos lado a lado.<br><br>
+        Obrigado por ser minha parceira, meu porto seguro e a mulher incrível que ilumina todos os nossos dias. Que venham muitos outros anos ao seu lado — porque eu te amaria por mil anos e mais mil.
+        <div class="signature">Com todo o meu amor, Rodrigo</div>
+      </div>
+
+      <button class="btn-primary" id="btnVoucher">Abrir meu Vale-Surpresa 🎁</button>
+      <button class="btn-secondary" id="btnReplay">Jogar novamente 💗</button>
+    </section>
+
+  </main>
+
+  <!-- Voucher Modal -->
+  <div class="modal-overlay" id="voucherModal">
+    <div class="voucher-card">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">💝</div>
+      <h2>Vale-Noite Especial</h2>
+      <p class="subtitle" style="margin: 10px 0 6px;">
+        Válido para um jantar romântico ou aquele momento especial só nosso, do jeitinho que você escolher!
+      </p>
+      <div class="voucher-code">#14ANOS</div>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 18px;">
+        Sem prazo de validade • Resgatável com um beijo
+      </p>
+      <button class="btn-primary" id="btnCloseVoucher">Fechar e te abraçar</button>
+    </div>
+  </div>
+
+  <script>
+    // Floating background hearts
+    const bgHearts = document.getElementById('bgHearts');
+    const heartSymbols = ['💗', '💕', '💖', '💓', '🌸'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.className = 'bg-heart';
+      el.textContent = heartSymbols[i % heartSymbols.length];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (16 + Math.random() * 18) + 'px';
+      el.style.animationDuration = (9 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      bgHearts.appendChild(el);
+    }
+
+    // Audio player with smooth fade-in
+    const audio = document.getElementById('bgMusic');
+    const musicPill = document.getElementById('musicPill');
+    const musicLabel = document.getElementById('musicLabel');
+    let fadeInterval = null;
+
+    function playWithFadeIn() {
+      audio.volume = 0;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicPill.classList.add('playing');
+          musicLabel.textContent = 'A Thousand Years';
+          clearInterval(fadeInterval);
+          fadeInterval = setInterval(() => {
+            if (audio.volume < 0.7) {
+              audio.volume = Math.min(0.7, audio.volume + 0.05);
+            } else {
+              clearInterval(fadeInterval);
+            }
+          }, 180);
+        }).catch(() => {
+          musicPill.classList.remove('playing');
+          musicLabel.textContent = 'Tocar música';
+        });
+      }
+    }
+
+    musicPill.addEventListener('click', () => {
+      if (audio.paused) {
+        playWithFadeIn();
+      } else {
+        audio.pause();
+        musicPill.classList.remove('playing');
+        musicLabel.textContent = 'Música pausada';
+      }
+    });
+
+    // Screen switcher
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Start button
+    document.getElementById('btnStart').addEventListener('click', () => {
+      playWithFadeIn();
+      startQuiz();
+    });
+
+    // Phase 1: Quiz data
+    const quizData = [
+      {
+        q: 'Em que mês e ano dissemos o nosso "sim" no casamento?',
+        options: ['Dezembro de 2012', 'Junho de 2013', 'Dezembro de 2014'],
+        correct: 0,
+        ok: 'Isso mesmo! O começo oficial da nossa família. 💖'
+      },
+      {
+        q: 'Qual é o número da sorte que sempre acompanha a nossa história?',
+        options: ['7', '13', '21'],
+        correct: 1,
+        ok: 'Acertou! O 13 sempre esteve com a gente. ✨'
+      },
+      {
+        q: 'Quantos anos de casamento estamos comemorando hoje?',
+        options: ['12 anos', '13 anos', '14 anos'],
+        correct: 2,
+        ok: '14 anos incríveis — e só estamos começando! 💍'
+      }
+    ];
+
+    let currentQ = 0;
+
+    function startQuiz() {
+      currentQ = 0;
+      showScreen('screen-quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = quizData[currentQ];
+      document.getElementById('quizStepBadge').textContent = `Fase 1 • Pergunta ${currentQ + 1} de ${quizData.length}`;
+      document.getElementById('quizProgress').style.width = `${((currentQ + 1) / quizData.length) * 100}%`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizFeedback').textContent = '';
+
+      const list = document.getElementById('quizOptions');
+      list.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          if (idx === item.correct) {
+            btn.classList.add('correct');
+            document.getElementById('quizFeedback').textContent = item.ok;
+            setTimeout(() => {
+              currentQ++;
+              if (currentQ < quizData.length) {
+                renderQuestion();
+              } else {
+                startHeartsGame();
+              }
+            }, 950);
+          } else {
+            btn.classList.add('wrong');
+            document.getElementById('quizFeedback').textContent = 'Quase lá, amor! Tenta outra opção. 😊';
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    // Phase 2: Collect the hearts
+    const reasons = [
+      'Pelo seu sorriso que transforma qualquer dia comum em festa.',
+      'Por ser a melhor parceira e companheira em todos os planos.',
+      'Pelo seu carinho e dedicação com a nossa família.',
+      'Pela força e inteligência que eu tanto admiro em você.',
+      'Porque depois de 14 anos, meu coração ainda acelera por você!'
+    ];
+
+    const positions = [
+      { left: '12%', top: '18%' },
+      { left: '68%', top: '16%' },
+      { left: '42%', top: '42%' },
+      { left: '16%', top: '68%' },
+      { left: '72%', top: '64%' }
+    ];
+
+    let collected = 0;
+
+    function startHeartsGame() {
+      collected = 0;
+      showScreen('screen-hearts');
+      document.getElementById('heartsProgress').style.width = '0%';
+      document.getElementById('reasonBox').textContent = 'Toque no primeiro coração rosa para revelar...';
+
+      const arena = document.getElementById('gameArena');
+      arena.innerHTML = '';
+
+      positions.forEach((pos, idx) => {
+        const h = document.createElement('div');
+        h.className = 'collect-heart';
+        h.textContent = idx % 2 === 0 ? '💖' : '💗';
+        h.style.left = pos.left;
+        h.style.top = pos.top;
+        h.style.animationDelay = (idx * 0.25) + 's';
+
+        h.addEventListener('click', () => {
+          if (h.dataset.done) return;
+          h.dataset.done = '1';
+          h.style.opacity = '0';
+          h.style.transform = 'scale(1.8)';
+          document.getElementById('reasonBox').textContent = reasons[collected];
+          collected++;
+          document.getElementById('heartsProgress').style.width = `${(collected / reasons.length) * 100}%`;
+
+          setTimeout(() => h.remove(), 250);
+
+          if (collected === reasons.length) {
+            setTimeout(() => {
+              showScreen('screen-final');
+              launchConfetti();
+            }, 1300);
+          }
+        });
+
+        arena.appendChild(h);
+      });
+    }
+
+    // Confetti animation
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ec4899', '#f472b6', '#be185d', '#fbcfe8', '#fcd34d', '#ffffff'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 6 + Math.random() * 8,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: 2 + Math.random() * 3.5,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.2
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 260) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // Voucher modal
+    const modal = document.getElementById('voucherModal');
+    document.getElementById('btnVoucher').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('btnCloseVoucher').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    // Replay
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      showScreen('screen-welcome');
+    });
+  </script>
+</body>
+</html>
